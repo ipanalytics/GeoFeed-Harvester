@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,17 +46,25 @@ def prepare_inputs(
     normalized_rir_path: Path,
     direct_geofeed_dir: Path,
     include_lacnic: bool = True,
-) -> dict[str, int]:
+) -> dict[str, int | list[str]]:
     raw_dir.mkdir(parents=True, exist_ok=True)
     normalized_rir_path.parent.mkdir(parents=True, exist_ok=True)
     direct_geofeed_dir.mkdir(parents=True, exist_ok=True)
 
     records = 0
+    skipped: list[str] = []
     with normalized_rir_path.open("w", encoding="utf-8") as output:
         for source in RPSL_BULK_SOURCES:
             log(f"bulk: downloading {source.name} from {source.url}")
             archive_path = raw_dir / f"{source.name}.gz"
-            _download(source.url, archive_path)
+            try:
+                _download(source.url, archive_path)
+            except (httpx.HTTPStatusError, httpx.TransportError) as exc:
+                # один недоступный RIR не должен ронять весь ночной прогон:
+                # остальные источники собираем и честно пишем, кого не хватает
+                log(f"bulk: SKIPPED {source.name}: {type(exc).__name__}: {exc}")
+                skipped.append(source.name)
+                continue
             log(f"bulk: extracting geofeed records from {source.name}")
             source_records = _write_matching_records(archive_path, output)
             records += source_records
@@ -74,6 +83,7 @@ def prepare_inputs(
         "bulk_sources": len(RPSL_BULK_SOURCES),
         "normalized_records": records,
         "direct_geofeed_sources": direct_files,
+        "skipped_sources": skipped,
     }
 
 
@@ -107,7 +117,35 @@ def load_direct_geofeed(path: Path, rir: str, url: str, fetched_at: str) -> list
     return rows
 
 
+RETRY_DELAYS = (2, 5, 10, 30, 60)
+
+
 def _download(url: str, target: Path) -> None:
+    """Скачивает с повторами: RIR-мирроры рвут TLS/EARLY-EOF пачками.
+
+    4xx кроме 429 повторять бессмысленно — это ошибка в URL, а не сеть.
+    """
+    last: Exception | None = None
+    for attempt, delay in enumerate((0,) + RETRY_DELAYS, start=1):
+        if delay:
+            log(f"download: {url} повтор через {delay} с (попытка {attempt} из {len(RETRY_DELAYS) + 1})")
+            time.sleep(delay)
+        try:
+            _download_once(url, target)
+            return
+        except httpx.HTTPStatusError as exc:
+            code = exc.response.status_code
+            if code != 429 and code < 500:
+                raise
+            last = exc
+        except httpx.TransportError as exc:
+            last = exc
+        log(f"download: {url} попытка {attempt} не удалась ({type(last).__name__}: {last})")
+    assert last is not None
+    raise last
+
+
+def _download_once(url: str, target: Path) -> None:
     tmp = target.with_suffix(target.suffix + ".tmp")
     meta = target.with_suffix(target.suffix + ".meta")
     request_headers = {"User-Agent": USER_AGENT}

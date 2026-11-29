@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+from collections.abc import Mapping
 from pathlib import Path
 
 from geofeed_harvester.pipeline import run_harvest
@@ -51,7 +52,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    input_stats = {}
+    input_stats: Mapping[str, object] = {}
     rir_dumps = list(args.rir_dump or [])
     direct_geofeeds = []
     if args.auto_discover:
@@ -61,6 +62,10 @@ def main() -> None:
             direct_geofeed_dir=args.direct_geofeed_dir,
             include_lacnic=not args.skip_lacnic,
         )
+        raw_skipped = input_stats.get("skipped_sources")
+        skipped = [str(name) for name in raw_skipped] if isinstance(raw_skipped, list) else []
+        if skipped:
+            log(f"harvest: источники недоступны и пропущены: {', '.join(skipped)}")
         rir_dumps.append(args.normalized_rir_dump)
         if not args.skip_lacnic:
             for source in DIRECT_GEOFEED_SOURCES:

@@ -31,7 +31,7 @@ CSV_HEADER = [
 def write_outputs(
     rows: Iterable[ValidatedGeofeedRow],
     out_dir: Path,
-    stats: dict[str, int] | None = None,
+    stats: dict[str, object] | None = None,
     fetch_results: Iterable[FetchResult] | None = None,
     previous_jsonl: Path | None = None,
 ) -> None:
@@ -183,7 +183,7 @@ def _write_changelog(
 def _write_manifest(
     rows: list[ValidatedGeofeedRow],
     out_dir: Path,
-    stats: dict[str, int],
+    stats: dict[str, object],
     diff: dict[str, object],
     failed_count: int,
     parquet_written: bool,
