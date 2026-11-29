@@ -6,6 +6,7 @@ import json
 from collections.abc import Mapping
 from pathlib import Path
 
+from geofeed_harvester.logging import log
 from geofeed_harvester.pipeline import run_harvest
 from geofeed_harvester.rdap import discover_arin_rdap_refs
 from geofeed_harvester.sources import DIRECT_GEOFEED_SOURCES, prepare_inputs
