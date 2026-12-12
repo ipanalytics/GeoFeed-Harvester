@@ -19,17 +19,17 @@ repackaging opaque commercial GeoIP databases.
 <!-- GEOFEED_STATS_START -->
 ## Latest Run
 
-- Generated at: `2026-12-11T19:48:26+00:00`
-- Valid rows: `651,641`
-- Raw rows: `728,999`
-- Unique prefixes: `651,641`
-- Unique geofeed URLs: `5,028`
-- Countries: `281`
-- Failed geofeed fetches: `798`
-- Added / removed / changed prefixes: `9,768` / `2,133` / `11,076`
-- CSV gzip size: `5.0 MB`
-- JSONL gzip size: `6.3 MB`
-- Parquet size: `3.4 MB`
+- Generated at: `2026-12-12T18:33:14+00:00`
+- Valid rows: `664,684`
+- Raw rows: `741,701`
+- Unique prefixes: `664,684`
+- Unique geofeed URLs: `4,999`
+- Countries: `284`
+- Failed geofeed fetches: `835`
+- Added / removed / changed prefixes: `14,703` / `1,660` / `9,806`
+- CSV gzip size: `5.1 MB`
+- JSONL gzip size: `6.4 MB`
+- Parquet size: `3.5 MB`
 
 <!-- GEOFEED_STATS_END -->
 
