@@ -1,8 +1,11 @@
 {
   "countries": [
     "162.4.208.0",
+    "24",
     "26",
     "2A14:C380:C11:FFFF:FFFF:FFFF:FFFF:FFFF",
+    "48",
+    "50.0439",
     "AB",
     "AD",
     "AE",
@@ -206,11 +209,9 @@
     "PY",
     "QA",
     "RE",
-    "RGA",
     "RO",
     "RS",
     "RU",
-    "RU-MOW",
     "RU.RU-MOW",
     "RW",
     "SA",
@@ -281,56 +282,56 @@
     "ZW"
   ],
   "diff": {
-    "added_count": 1245,
-    "changed_count": 4493,
+    "added_count": 14311,
+    "changed_count": 423,
     "previous_loaded": true,
-    "removed_count": 14143
+    "removed_count": 145497
   },
   "files": {
     "changelog.md": {
-      "bytes": 1227,
-      "sha256": "b0d13ca0fefff739f5573e97e88c256518aaa926cd1ab2e90b2450f1b2d8def3"
+      "bytes": 1196,
+      "sha256": "aa6ee9a007de5aef8a930bba865fdcdf4a5a565c15019e6acdf1fb870671e6f2"
     },
     "diff.json": {
-      "bytes": 62512,
-      "sha256": "7d119ec665076b2ed780c08ec7d264179925fcd30b93f1adb2080ab03ae9ad00"
+      "bytes": 62711,
+      "sha256": "24daeadb4ca806fd968202c2017021c472b5fb1e4138b01ad4e359434791656b"
     },
     "failed-geofeeds.csv": {
-      "bytes": 192195,
-      "sha256": "9f61ccac489474c5368dfdefdcbb6db55ac7783001e47120c6957a9270fbe50b"
+      "bytes": 194353,
+      "sha256": "378966c0c90356142c4dec7b2b99e90d32c65516249b91e351cb4fcc184d8757"
     },
     "geofeed.csv.gz": {
-      "bytes": 5243391,
-      "sha256": "8e52afb03588b03b679a78bb7d55736fff90ed0a90c804f9a591c943e0e922d1"
+      "bytes": 3928516,
+      "sha256": "0736075b66ebc1aef0012dd23b105a685df2639ee93b714d5bc96be79bedeeb1"
     },
     "geofeed.jsonl.gz": {
-      "bytes": 6610329,
-      "sha256": "a7d2a44dc9a829cf69fe6e206269db2647ca84f476a3f7fc2b42ea20ae2a059f"
+      "bytes": 4853639,
+      "sha256": "3147ad9974185295eeb96dbe38611b206ccb347af29ca365d5ede4ac7bd2428b"
     },
     "geofeed.parquet": {
-      "bytes": 3572728,
-      "sha256": "68a8825d37950b916f167928b47ddf2490df459180c8fd6b34d10c4492eb1796"
+      "bytes": 2719481,
+      "sha256": "692e64bef73c6090ad6e50aa7e35413654d43626b97fc73914ad9617cd529e02"
     },
     "manifest.json": {
-      "bytes": 4310,
-      "sha256": "41b3fa15168b3e83a101d436df50c9b28cf6f470665f62025bcfe503d5c03014"
+      "bytes": 4321,
+      "sha256": "05e0fdc0c7d145a79f7b3912db080db441c149f214d7f7e4e1c3d82a91e3e363"
     }
   },
-  "generated_at": "2026-12-16T14:41:50+00:00",
+  "generated_at": "2026-12-17T10:10:23+00:00",
   "schema_version": 1,
   "stats": {
     "bgp_checked": 0,
-    "countries": 279,
-    "direct_rows": 13974,
-    "failed_fetches": 795,
-    "failed_geofeed_fetches": 795,
-    "fetches": 6720,
+    "countries": 280,
+    "direct_rows": 13977,
+    "failed_fetches": 826,
+    "failed_geofeed_fetches": 826,
+    "fetches": 6738,
     "parquet_written": true,
-    "raw_rows": 729833,
-    "refs": 678543,
+    "raw_rows": 598659,
+    "refs": 678632,
     "signature_checked_urls": 0,
-    "unique_geofeed_urls": 5095,
-    "unique_prefixes": 652565,
-    "valid_rows": 652565
+    "unique_geofeed_urls": 5085,
+    "unique_prefixes": 521379,
+    "valid_rows": 521379
   }
 }
